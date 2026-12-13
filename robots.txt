@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.seeleveladvisory.com/sitemap.xml

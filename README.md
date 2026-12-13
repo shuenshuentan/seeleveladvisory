@@ -6,7 +6,7 @@ Static website for See Level Advisory. Plain HTML/CSS/JS, no build step.
 - Styles and scripts: `assets/style.css`, `assets/main.js`
 - Forms post to FormSubmit (formsubmit.co), which emails each submission to seesee@seeleveladvisory.com. The first submission sends a one-time activation email to that inbox.
 - Chinese translation: Weglot script in each page's `<head>` (existing Weglot project).
-- Deploy: every push to `main` runs `.github/workflows/deploy.yml`, which rsyncs the site to the droplet. Needs repo secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_KEY`, `KNOWN_HOSTS`.
-- Server config: `deploy/nginx.conf`.
+- Hosting: GitHub Pages, deployed from the `main` branch root. Every push to `main` goes live in about a minute.
+- Custom domain: `CNAME` (www.seeleveladvisory.com). DNS is managed at Squarespace Domains.
 
 Preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.

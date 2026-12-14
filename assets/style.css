@@ -88,8 +88,8 @@ section{position:relative}
 .white{background:#fff}.light{background:var(--bg)}.navy{background:var(--navy);color:#fff}
 .has-wv{padding-bottom:clamp(110px,10vw,180px)}
 .topo::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--navy);-webkit-mask:url(/assets/contours.svg) center/cover no-repeat;mask:url(/assets/contours.svg) center/cover no-repeat;opacity:.08;z-index:0}
-.topo.dk::after{background:var(--aqua);opacity:.13}
-.topo>.wrap{position:relative;z-index:1}
+.topo.dk::after,.topo.aq::after{background:var(--aqua);opacity:.13}
+.topo>.wrap,.cta.topo>*:not(.wv1){position:relative;z-index:1}
 .wv1{position:absolute;left:0;right:0;bottom:-1px;height:clamp(50px,6vw,100px);pointer-events:none;z-index:3;line-height:0}
 .wv1 svg{display:block;width:100%;height:100%}
 

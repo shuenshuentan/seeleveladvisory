@@ -2,17 +2,24 @@
    Drawn live on a canvas at the screen's pixel density, so it is sharp at any size.
    The field repeats exactly every PERIOD seconds, so the loop has no seam. */
 (function () {
-  var cv = document.querySelector('canvas.tide');
-  if (!cv) return;
+  var all = document.querySelectorAll('canvas.tide');
+  for (var n = 0; n < all.length; n++) setup(all[n]);
+  function setup(cv) {
+  var seed = +cv.getAttribute('data-seed') || 0;
   var ctx = cv.getContext('2d');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PERIOD = 200, TAU = Math.PI * 2;
   var LEVELS = 22;
   // Waves: [kx, ky, cycles per loop, phase, amplitude]
-  var W = [
+  var W0 = [
     [1.3, 0.55, 1, 0.3, 1.0], [-0.7, 1.4, -1, 1.9, 0.8], [2.1, -0.9, 2, 4.1, 0.45],
     [-1.8, -1.6, 1, 2.6, 0.4], [0.4, 2.6, -2, 5.2, 0.3], [3.2, 1.1, 1, 0.9, 0.22]
   ];
+  // a seed rotates and shifts the waves so each page gets its own chart
+  var W = W0.map(function (k, i) {
+    var a = seed * (0.9 + 0.37 * i), c = Math.cos(a), sn = Math.sin(a);
+    return [k[0] * c - k[1] * sn, k[0] * sn + k[1] * c, k[2], k[3] + seed * 1.7 * (i + 1), k[4]];
+  });
   var deep = [37, 74, 107], aqua = [127, 169, 177];
   var w, h, dpr, cols, rows, cell, grid, raf, visible = true;
 
@@ -93,5 +100,6 @@
       if (visible && !still) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
     }).observe(cv);
   }
-  window.__tideDraw = function (t) { draw(t); }; // for screenshots
+  if (n === 0) window.__tideDraw = function (t) { draw(t); }; // for screenshots
+  }
 })();

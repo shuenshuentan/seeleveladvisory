@@ -40,13 +40,9 @@ if (window.Weglot) Weglot.initialize({
 <section class="open">
   <h1><span class="nm">See Level Advisory</span> helps insurers and financial services firms across Asia find what is holding them back, then stays to fix it.</h1>
   <figure class="media hero-media">
-    <div class="slot">
-      <video class="hv" autoplay muted loop playsinline preload="metadata" poster="/assets/media/harbour.jpg" aria-label="The Star Ferry crossing Victoria Harbour at golden hour">
-        <source src="/assets/media/harbour.webm" type="video/webm">
-        <source src="/assets/media/harbour.mp4" type="video/mp4">
-      </video>
+    <div class="slot tide-slot">
+      <canvas class="tide" role="img" aria-label="Slowly shifting contour lines, like a depth chart of the harbour"></canvas>
     </div>
-    <figcaption>The Star Ferry crossing Victoria Harbour, late afternoon. Footage by <a href="https://commons.wikimedia.org/wiki/File:%E8%88%AA%E6%8B%8D%E7%B6%AD%E6%B8%AF%E5%A4%A9%E6%98%9F%E5%B0%8F%E8%BC%AA2020.webm">Bert Brothers</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cropped and shortened.</figcaption>
   </figure>
 </section>
 
@@ -127,8 +123,8 @@ if (window.Weglot) Weglot.initialize({
   <p>© <span id="year">2026</span></p>
 </footer>
 <script src="/assets/main.js"></script>
+<script src="/assets/tide.js"></script>
 <script>
-(function(){var v=document.querySelector('.hv');if(v&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}})();
 (function(){var t=document.getElementById('hkt');if(!t)return;var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit'});var u=function(){t.textContent=f.format(new Date());};u();setInterval(u,20000);})();
 </script>
 </body>

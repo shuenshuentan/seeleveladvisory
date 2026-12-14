@@ -119,7 +119,6 @@ body.v2{min-height:100vh;display:flex;flex-direction:column}
 .v2 .send:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
 .v2 .form-grid .facts{border-top:1px solid var(--ink2)}
 
-/* Hero video */
-.v2 .hero-media .slot{background:#C9DADF}
-.v2 .hv{display:block;width:100%;height:100%;object-fit:cover}
-.v2 .media figcaption a{color:inherit;text-underline-offset:2px}
+/* Hero contour loop */
+.v2 .tide-slot{background:linear-gradient(180deg,#EEF3F3 0%,#E2ECEE 60%,#D6E5E8 100%)}
+.v2 canvas.tide{display:block;width:100%;height:100%}

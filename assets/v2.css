@@ -135,3 +135,17 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 .v2 main>section,.v2 .strip,.v2 .foot{max-width:var(--max);margin-left:auto;margin-right:auto;width:100%}
 .v2 .strip{max-width:none;padding-left:max(var(--g),calc((100vw - var(--max))/2 + var(--g)));padding-right:max(var(--g),calc((100vw - var(--max))/2 + var(--g)))}
 .v2 .rows li{grid-template-columns:minmax(180px,1fr) minmax(0,2fr)}
+
+/* Iceberg as a depth chart */
+.v2 .ib{border-top:1px solid var(--ink2)}
+.v2 .ib .fig{background:transparent}
+.v2 .hs{gap:9px;font-size:clamp(13px,.95vw,16px);font-weight:500;letter-spacing:-.01em;text-transform:none;color:var(--ink2)}
+.v2 .hs .d{width:10px;height:10px;border:1.5px solid var(--navy);background:var(--paper);font-size:0;color:transparent}
+.v2 .hs .t{background:rgba(245,246,243,.82);padding:1px 6px;border-radius:3px;text-transform:none;letter-spacing:-.01em;font-weight:500}
+.v2 .hs:hover .t{color:var(--navy)}
+.v2 .hs.on .d{background:var(--navy);box-shadow:0 0 0 6px rgba(167,203,209,.5)}
+.v2 .hs.on .t{color:var(--paper);background:var(--ink2)}
+.v2 .hs{transform:translate(-5px,-50%)}
+.v2 .pn{padding-top:clamp(20px,2vw,36px)}
+.v2 .pn .k{font-size:14px}
+.v2 .pn .b .k{font-size:13px}

@@ -88,7 +88,7 @@
       var l = L[i];
       bs.forEach(function (b, j) { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       var fill = function () {
-        pn.querySelector('.k').textContent = l.no + ' · ' + l.d;
+        pn.querySelector('.k').textContent = l.d;
         pn.querySelector('h3').textContent = l.t;
         pn.querySelector('.w').textContent = l.w;
         pn.querySelector('.h').textContent = l.h;

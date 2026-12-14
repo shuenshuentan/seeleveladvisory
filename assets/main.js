@@ -61,15 +61,15 @@
   var ice = document.querySelector('.ib');
   if (ice) {
     var L = [
-      { no: '01', d: 'Above the waterline', x: 50, y: 19, t: 'Revenue and growth', w: 'The figures everyone watches: sales, premiums, margins and growth.', h: 'We make sure they rest on sound operations and finances.' },
-      { no: '02', d: 'Above the waterline', x: 55, y: 26, t: 'Day-to-day operations', w: 'Sales, servicing, back office and the people who keep the business running.', h: 'We streamline operations end to end, from operating model design to daily execution.' },
-      { no: '03', d: 'Below the waterline', x: 40, y: 36, t: 'People', w: 'Skills gaps, key-person dependency and teams stretched by constant change.', h: 'Experience leading teams of up to 80, from organisational design and recruitment to performance and Agile ways of working.' },
-      { no: '04', d: 'Below the waterline', x: 56, y: 44, t: 'Cash-flow pressure', w: 'Timing, concentration and cost pressures that quietly strain working capital.', h: 'Financial analysis that protects margins and sharpens decision-making.' },
-      { no: '05', d: 'Deep below the waterline', x: 37, y: 52, t: 'Growth and integration', w: 'New markets, joint ventures or acquisitions that stretch systems, processes and teams.', h: 'Experience setting up operations from scratch and integrating acquired businesses across Asia, on demanding timelines.' },
-      { no: '06', d: 'Deep below the waterline', x: 56, y: 60, t: 'Partner alignment', w: 'Partners, suppliers and vendors pulling in different directions.', h: 'Experience aligning joint-venture partners and vendor teams around shared goals.' },
-      { no: '07', d: 'Deep below the waterline', x: 40, y: 68, t: 'Organisation', w: 'Unclear ownership, siloed teams and decisions that take too long to make.', h: 'We clarify structure, roles and governance so decisions move and change sticks.' },
-      { no: '08', d: 'Deep below the waterline', x: 54, y: 76, t: 'Return on investment', w: 'Projects and systems that cost more than they deliver.', h: 'We build investment cases tied to measurable business outcomes.' },
-      { no: '09', d: 'Deep below the waterline', x: 42, y: 85, t: 'Liability exposure', w: 'Obligations in client, supplier and employment contracts that shift risk onto you.', h: 'We map where liability sits and whether it is transferred, retained or insured.' }
+      { no: '01', d: 'Above the waterline', x: 50.0, y: 19.2, t: 'Revenue and growth', w: 'The figures everyone watches: sales, premiums, margins and growth.', h: 'We make sure they rest on sound operations and finances.' },
+      { no: '02', d: 'Above the waterline', x: 53.2, y: 25.3, t: 'Day-to-day operations', w: 'Sales, servicing, back office and the people who keep the business running.', h: 'We streamline operations end to end, from operating model design to daily execution.' },
+      { no: '03', d: 'Below the waterline', x: 42.7, y: 40.0, t: 'People', w: 'Skills gaps, key-person dependency and teams stretched by constant change.', h: 'Experience leading teams of up to 80, from organisational design and recruitment to performance and Agile ways of working.' },
+      { no: '04', d: 'Below the waterline', x: 55.5, y: 47.5, t: 'Cash-flow pressure', w: 'Timing, concentration and cost pressures that quietly strain working capital.', h: 'Financial analysis that protects margins and sharpens decision-making.' },
+      { no: '05', d: 'Deep below the waterline', x: 38.2, y: 55.0, t: 'Growth and integration', w: 'New markets, joint ventures or acquisitions that stretch systems, processes and teams.', h: 'Experience setting up operations from scratch and integrating acquired businesses across Asia, on demanding timelines.' },
+      { no: '06', d: 'Deep below the waterline', x: 55.5, y: 63.3, t: 'Partner alignment', w: 'Partners, suppliers and vendors pulling in different directions.', h: 'Experience aligning joint-venture partners and vendor teams around shared goals.' },
+      { no: '07', d: 'Deep below the waterline', x: 39.1, y: 70.0, t: 'Organisation', w: 'Unclear ownership, siloed teams and decisions that take too long to make.', h: 'We clarify structure, roles and governance so decisions move and change sticks.' },
+      { no: '08', d: 'Deep below the waterline', x: 42.7, y: 78.3, t: 'Return on investment', w: 'Projects and systems that cost more than they deliver.', h: 'We build investment cases tied to measurable business outcomes.' },
+      { no: '09', d: 'Deep below the waterline', x: 45.5, y: 87.5, t: 'Liability exposure', w: 'Obligations in client, supplier and employment contracts that shift risk onto you.', h: 'We map where liability sits and whether it is transferred, retained or insured.' }
     ];
     var fig = ice.querySelector('.fig'), pn = ice.querySelector('.pn'), cur = -1;
     var bs = L.map(function (l, i) {

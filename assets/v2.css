@@ -157,8 +157,16 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 
 /* About portrait pinned on a depth chart */
 .v2 .portrait.charted{position:relative;max-width:600px}
-.v2 .portrait.charted .field{position:absolute;top:12%;left:0;right:16%;bottom:2.2em}
-.v2 .portrait.charted .photo{margin:0 0 16% 16%;box-shadow:0 1px 0 rgba(20,40,59,.08),0 18px 40px -24px rgba(20,40,59,.35)}
-.v2 .portrait.charted figcaption{position:relative;margin-left:0}
+.v2 .portrait.charted .field{position:absolute;top:-12%;left:-22%;right:-6%;bottom:-10%;background:none;overflow:visible;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 30% 38% at 26% 56%,#000 50%,transparent 100%),radial-gradient(ellipse 26% 22% at 78% 20%,#000 45%,transparent 100%),radial-gradient(ellipse 26% 14% at 64% 87%,#000 40%,transparent 100%),radial-gradient(ellipse 14% 13% at 12% 14%,#000 30%,transparent 100%);
+  mask-image:radial-gradient(ellipse 30% 38% at 26% 56%,#000 50%,transparent 100%),radial-gradient(ellipse 26% 22% at 78% 20%,#000 45%,transparent 100%),radial-gradient(ellipse 26% 14% at 64% 87%,#000 40%,transparent 100%),radial-gradient(ellipse 14% 13% at 12% 14%,#000 30%,transparent 100%)}
+.v2 .portrait.charted .photo{margin:0;position:relative}
+.v2 .portrait.charted figcaption{position:relative;margin-left:0;margin-top:14px;display:inline-block;background:var(--paper);padding-right:10px}
+/* Varied band placement */
+.v2 .band-media.bleed{margin-left:calc(-1*var(--g));margin-right:calc(-1*var(--g))}
+.v2 .band-media.bleed .slot{aspect-ratio:16/2.4}
+.v2 .band-media.aside{margin:clamp(28px,3vw,48px) 0 0}
+.v2 .band-media.aside .slot{aspect-ratio:4/3}
+@media (max-width:860px){.v2 .band-media.bleed .slot{aspect-ratio:16/5}}
 /* Waterline: a slow drift at the same calm pace as the contour loop */
 .v2 .ib .wl{animation:wl 16s linear infinite}

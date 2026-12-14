@@ -39,6 +39,9 @@
   }
 
   function draw(t) {
+    // re-measure if the box changed size since the last frame (fonts, layout, rotation)
+    var bw = cv.clientWidth, bh = cv.clientHeight;
+    if (bw && bh && (bw !== w || bh !== h || Math.min(window.devicePixelRatio || 1, 3) !== dpr)) size();
     var s = 6.5 / Math.max(w, h); // field units per css pixel
     var lo = Infinity, hi = -Infinity;
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
@@ -80,7 +83,10 @@
   function start() { cancelAnimationFrame(raf); if (still) { draw(3); } else { raf = requestAnimationFrame(frame); } }
 
   size(); start();
-  window.addEventListener('resize', function () { size(); if (still) draw(3); });
+  function refit() { size(); if (still) draw(3); }
+  window.addEventListener('resize', refit);
+  window.addEventListener('load', refit);
+  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(cv.parentNode);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       visible = es[0].isIntersecting;

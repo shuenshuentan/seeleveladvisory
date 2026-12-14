@@ -6,7 +6,7 @@
   if (!cv) return;
   var ctx = cv.getContext('2d');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PERIOD = 24, TAU = Math.PI * 2;
+  var PERIOD = 80, TAU = Math.PI * 2;
   var LEVELS = 22;
   // Waves: [kx, ky, cycles per loop, phase, amplitude]
   var W = [

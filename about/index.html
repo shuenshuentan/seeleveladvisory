@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/v2.css?v=11">
+<link rel="stylesheet" href="/assets/v2.css?v=12">
 <script src="https://cdn.weglot.com/weglot.min.js"></script>
 <script>
 if (window.Weglot) Weglot.initialize({
@@ -41,12 +41,12 @@ if (window.Weglot) Weglot.initialize({
 <section class="open page">
   <h1><span class="nm">Ooi See See.</span> Founder of See Level Advisory, and an award-winning insurance transformation executive with more than three decades in Asia.</h1>
 </section>
-<section class="sect " id="profile">
+<section class="sect lined" id="profile">
+  <div class="edge-field" aria-hidden="true"><canvas class="tide" data-seed="3" aria-hidden="true"></canvas></div>
   <p class="lt">A</p>
   <div class="body">
     <div class="two">
     <figure class="media portrait charted">
-      <div class="slot tide-slot field" aria-hidden="true"><canvas class="tide" data-seed="3" aria-hidden="true"></canvas></div>
       <div class="slot tall photo"><img src="/assets/img/see-see-1200.jpg" srcset="/assets/img/see-see-600.jpg 600w, /assets/img/see-see-1200.jpg 1200w" sizes="(max-width: 860px) 100vw, 520px" width="1200" height="1500" alt="Ooi See See, smiling, arms folded, in a white jacket" loading="lazy" decoding="async"></div>
       <figcaption>Ooi See See, Founder.</figcaption>
     </figure>
@@ -89,6 +89,12 @@ if (window.Weglot) Weglot.initialize({
 </footer>
 <script src="/assets/main.js?v=5"></script>
 <script src="/assets/tide.js?v=7"></script>
+<script>
+/* centre the strong part of the line field on the portrait */
+(function(){var s=document.querySelector('.lined'),f=s&&s.querySelector('.edge-field'),p=s&&s.querySelector('.photo');if(!p)return;
+function m(){var a=f.getBoundingClientRect(),b=p.getBoundingClientRect();f.style.setProperty('--px',(b.left+b.width/2-a.left)+'px');f.style.setProperty('--py',(b.top+b.height/2-a.top)+'px');f.style.setProperty('--pr',(Math.min(b.width,b.height)*0.85)+'px')}
+m();addEventListener('resize',m);addEventListener('load',m);if('ResizeObserver' in window)new ResizeObserver(m).observe(s);})();
+</script>
 <script>
 (function(){var t=document.getElementById('hkt');if(!t)return;var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit'});var u=function(){t.textContent=f.format(new Date());};u();setInterval(u,20000);})();
 </script>

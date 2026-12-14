@@ -4,12 +4,8 @@
 # - Nginx serves the site from /var/www/site
 # - Every minute the droplet pulls the GitHub repo, so a push to main goes live within ~1 minute
 # - HTTPS (Let's Encrypt) is requested automatically once the domain points at this droplet
-bootcmd:
-  # Swap first, so package installs don't run out of memory on a 512 MB droplet
-  - [sh, -c, 'test -f /swapfile || { fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && echo "/swapfile none swap sw 0 0" >> /etc/fstab; }; swapon -a']
-package_update: true
-package_upgrade: true
-packages: [nginx, git, certbot, python3-certbot-nginx, ufw, fail2ban, unattended-upgrades]
+# Packages are installed in runcmd, after the disk has been grown and swap added,
+# so a 512 MB droplet doesn't run out of memory or disk during setup.
 
 write_files:
   - path: /etc/nginx/sites-available/site
@@ -103,6 +99,10 @@ write_files:
       bantime = 1h
 
 runcmd:
+  - test -f /swapfile || { fallocate -l 512M /swapfile && chmod 600 /swapfile && mkswap /swapfile && echo "/swapfile none swap sw 0 0" >> /etc/fstab; }
+  - swapon -a
+  - DEBIAN_FRONTEND=noninteractive apt-get update -q
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y -q nginx git certbot python3-certbot-nginx ufw fail2ban unattended-upgrades
   - rm -rf /var/www/site && git clone -q --depth 1 https://github.com/shuenshuentan/seeleveladvisory.git /var/www/site
   - rm -f /etc/nginx/sites-enabled/default && ln -sf /etc/nginx/sites-available/site /etc/nginx/sites-enabled/site
   - nginx -t && systemctl reload nginx

@@ -1,0 +1,109 @@
+#cloud-config
+# Sets up a DigitalOcean droplet (Ubuntu 24.04) to serve seeleveladvisory.com.
+# Paste this into "Advanced options > Add initialization scripts" when creating the droplet.
+# - Nginx serves the site from /var/www/site
+# - Every minute the droplet pulls the GitHub repo, so a push to main goes live within ~1 minute
+# - HTTPS (Let's Encrypt) is requested automatically once the domain points at this droplet
+package_update: true
+package_upgrade: true
+packages: [nginx, git, certbot, python3-certbot-nginx, ufw, fail2ban, unattended-upgrades]
+
+write_files:
+  - path: /etc/nginx/sites-available/site
+    content: |
+      server {
+        listen 80 default_server;
+        listen [::]:80 default_server;
+        server_name www.seeleveladvisory.com seeleveladvisory.com _;
+        root /var/www/site;
+        index index.html;
+        server_tokens off;
+        charset utf-8;
+        gzip on;
+        gzip_types text/css application/javascript image/svg+xml application/xml text/plain;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        location ~ /\.(git|nojekyll) { deny all; return 404; }
+        location ^~ /deploy/ { return 404; }
+        location = /README.md { return 404; }
+        location = /CNAME { return 404; }
+        # Old Squarespace addresses
+        location ~ ^/services-store/?$ { return 301 /expertise/; }
+        location ~ ^/cart/?$ { return 301 /; }
+        location /assets/ { expires 7d; add_header Cache-Control "public"; }
+        location / { try_files $uri $uri/ $uri.html =404; }
+        error_page 404 /404.html;
+      }
+  - path: /usr/local/bin/site-pull
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      # Deploy the latest main branch from GitHub if it changed.
+      set -e
+      cd /var/www/site
+      git fetch -q origin main
+      if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+        git reset -q --hard origin/main
+        logger -t site-pull "deployed $(git rev-parse --short HEAD)"
+      fi
+  - path: /usr/local/bin/site-https
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      # Request the HTTPS certificate once both names point at this droplet. Retries until it works.
+      [ -f /etc/letsencrypt/live/www.seeleveladvisory.com/fullchain.pem ] && exit 0
+      ME=$(curl -s http://169.254.169.254/metadata/v1/interfaces/public/0/ipv4/address)
+      for h in seeleveladvisory.com www.seeleveladvisory.com; do
+        getent ahostsv4 $h | awk '{print $1}' | grep -qx "$ME" || exit 0
+      done
+      certbot --nginx -n --agree-tos --register-unsafely-without-email --redirect \
+        --cert-name www.seeleveladvisory.com -d www.seeleveladvisory.com -d seeleveladvisory.com \
+        && logger -t site-https "certificate issued"
+  - path: /etc/systemd/system/site-pull.service
+    content: |
+      [Unit]
+      Description=Pull website from GitHub
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/site-pull
+  - path: /etc/systemd/system/site-pull.timer
+    content: |
+      [Unit]
+      Description=Pull website from GitHub every minute
+      [Timer]
+      OnBootSec=30
+      OnUnitActiveSec=60
+      [Install]
+      WantedBy=timers.target
+  - path: /etc/systemd/system/site-https.service
+    content: |
+      [Unit]
+      Description=Request HTTPS certificate when DNS is ready
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/site-https
+  - path: /etc/systemd/system/site-https.timer
+    content: |
+      [Unit]
+      Description=Retry HTTPS setup every 10 minutes
+      [Timer]
+      OnBootSec=60
+      OnUnitActiveSec=600
+      [Install]
+      WantedBy=timers.target
+  - path: /etc/fail2ban/jail.d/sshd.local
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 5
+      bantime = 1h
+
+runcmd:
+  - fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  - rm -rf /var/www/site && git clone -q --depth 1 https://github.com/shuenshuentan/seeleveladvisory.git /var/www/site
+  - rm -f /etc/nginx/sites-enabled/default && ln -sf /etc/nginx/sites-available/site /etc/nginx/sites-enabled/site
+  - nginx -t && systemctl reload nginx
+  - ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw --force enable
+  - systemctl daemon-reload
+  - systemctl enable --now site-pull.timer site-https.timer fail2ban

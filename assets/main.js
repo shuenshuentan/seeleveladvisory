@@ -184,6 +184,37 @@
     }, { passive: true });
   }
 
+  // Parallax on the wave graphics (hero drifts with the page, others float)
+  if (!still) {
+    var px = [];
+    document.querySelectorAll('.hero-waves svg, .bigw svg').forEach(function (el) {
+      px.push({ el: el, hero: !!el.closest('.hero-waves') });
+    });
+    var tick = false;
+    var par = function () {
+      tick = false;
+      var vh = window.innerHeight;
+      px.forEach(function (o) {
+        var r = o.el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var y;
+        if (window.innerWidth < 768) y = 0;
+        else if (o.hero) y = Math.round(Math.max(0, window.scrollY) * 0.12 * 10) / 10;
+        else {
+          var d = (r.top + r.height / 2 - vh / 2) - (parseFloat(o.el.dataset.ty) || 0);
+          y = Math.round(d * -0.1 * 10) / 10;
+        }
+        o.el.dataset.ty = y;
+        o.el.style.translate = '0 ' + y + 'px';
+      });
+    };
+    if (px.length) {
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(par); } }, { passive: true });
+      window.addEventListener('resize', par);
+      par();
+    }
+  }
+
   // Back to top
   document.querySelectorAll('.top-link').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); });

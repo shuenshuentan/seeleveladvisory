@@ -10,3 +10,9 @@ Static website for See Level Advisory. Plain HTML/CSS/JS, no build step.
 - Custom domain: `CNAME` (www.seeleveladvisory.com). DNS is managed at Squarespace Domains.
 
 Preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
+
+## DigitalOcean droplet
+
+`deploy/cloud-init.yaml` sets up a fresh Ubuntu droplet: Nginx serves this repo, the droplet
+pulls `main` from GitHub every minute (so a push goes live within about a minute), and it
+requests a Let's Encrypt HTTPS certificate on its own once the domain points at the droplet.

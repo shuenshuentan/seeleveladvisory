@@ -1,31 +1,40 @@
-/* See Level Advisory: site behaviour */
+/* See Level Advisory: site behaviour (ported from the Squarespace custom code) */
 (function () {
-  document.documentElement.classList.remove('no-js');
+  var root = document.documentElement;
+  root.classList.add('js');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  function se() { return document.scrollingElement || root; }
+  function mx() { var h = se(); return Math.max(1, h.scrollHeight - h.clientHeight); }
 
   // Mobile menu
-  var btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav');
-  if (btn && nav) {
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var mm = document.querySelector('.mmenu');
+  document.querySelectorAll('[data-menu]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('data-menu') === 'open';
+      mm.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      document.documentElement.classList.toggle('menu-open', open);
     });
-  }
+  });
 
-  // Reveal on scroll
+  // Reveal on scroll, staggered within each group
   var rv = [].slice.call(document.querySelectorAll('.rv'));
+  rv.forEach(function (el) {
+    var k = [].indexOf.call(el.parentNode.children, el);
+    el.style.transitionDelay = Math.min(k, 4) * 0.12 + 's';
+  });
   if ('IntersectionObserver' in window && !still) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+    }, { rootMargin: '0px 0px -8% 0px' });
     rv.forEach(function (el) { io.observe(el); });
   } else {
     rv.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Counting stats (home page)
-  var stats = document.querySelector('.stats[data-count]');
-  if (stats) {
+  // Counting stats
+  document.querySelectorAll('.stats').forEach(function (stats) {
     var nums = [].slice.call(stats.querySelectorAll('b[data-to]'));
     var run = function () {
       stats.classList.add('go');
@@ -35,22 +44,20 @@
         var t0 = null;
         var step = function (t) {
           if (!t0) t0 = t;
-          var p = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
-          b.textContent = v + suf;
+          var p = Math.min(1, (t - t0) / 1400);
+          b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf;
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
       });
     };
     if ('IntersectionObserver' in window) {
-      var so = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { run(); so.disconnect(); }
-      }, { threshold: 0.4 });
+      var so = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { run(); so.disconnect(); } }, { threshold: 0.4 });
       so.observe(stats);
     } else { run(); }
-  }
+  });
 
-  // Iceberg explorer (home page)
+  // Iceberg explorer
   var ice = document.querySelector('.ib');
   if (ice) {
     var L = [
@@ -92,7 +99,96 @@
     pick(2);
   }
 
-  // Footer year
+  // Scroll water gauge with section markers
+  var g = document.getElementById('gauge'), w = document.getElementById('water'), mk = document.getElementById('marks');
+  if (g && w && mk) {
+    var drag = false, marks = [];
+    var secs = [].slice.call(document.querySelectorAll('main > section'));
+    var update = function () {
+      var p = Math.min(1, se().scrollTop / mx());
+      w.style.height = ((1 - p) * 100) + '%';
+      var c = null;
+      marks.forEach(function (m) { if (m.s.getBoundingClientRect().top <= window.innerHeight * 0.45) c = m; m.a.classList.remove('cur'); });
+      if (c) c.a.classList.add('cur');
+    };
+    var to = function (e) {
+      var r = g.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      window.scrollTo(0, p * mx());
+    };
+    g.addEventListener('pointerdown', function (e) { drag = true; g.classList.add('on'); try { g.setPointerCapture(e.pointerId); } catch (x) {} to(e); e.preventDefault(); });
+    g.addEventListener('pointermove', function (e) { if (drag) to(e); });
+    var end = function () { drag = false; g.classList.remove('on'); };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    var hideT;
+    var show = function () { clearTimeout(hideT); mk.classList.add('show'); };
+    var hide = function () { hideT = setTimeout(function () { if (!drag) mk.classList.remove('show'); }, 500); };
+    [g, mk].forEach(function (el) { el.addEventListener('pointerenter', show); el.addEventListener('pointerleave', hide); });
+    var place = function () {
+      var m = mx();
+      marks.forEach(function (o) { o.p = Math.min(1, (o.s.getBoundingClientRect().top + se().scrollTop) / m); });
+      for (var i = marks.length - 2; i >= 0; i--) { if (marks[i].p > marks[i + 1].p - 0.07) marks[i].p = marks[i + 1].p - 0.07; }
+      marks.forEach(function (o) { o.a.style.top = (Math.max(0, o.p) * 100) + '%'; });
+      update();
+    };
+    marks = secs.map(function (s, i) {
+      var a = document.createElement('a');
+      a.innerHTML = '<span>' + (i === 0 ? 'Top' : (s.getAttribute('data-mark') || 'Section')) + '</span>';
+      a.addEventListener('click', function () { window.scrollTo({ top: s.getBoundingClientRect().top + se().scrollTop, behavior: still ? 'auto' : 'smooth' }); });
+      mk.appendChild(a);
+      return { a: a, s: s };
+    });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    place(); setTimeout(place, 1500);
+  }
+
+  // Ripple on buttons (hover and press)
+  var SEL = '.btn';
+  var lum = function (c) { var m = c.match(/\d+(\.\d+)?/g); if (!m) return 1; return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; };
+  var rip = function (b, x, y) {
+    if (still) return;
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.6, light = lum(getComputedStyle(b).backgroundColor) > 0.55;
+    ['f', 'r'].forEach(function (k) {
+      var s = document.createElement('span');
+      s.className = 'rp ' + k;
+      s.style.width = s.style.height = d + 'px';
+      s.style.left = (x - r.left) + 'px'; s.style.top = (y - r.top) + 'px';
+      if (k === 'f') s.style.background = light ? 'rgba(37,74,107,.16)' : 'rgba(255,255,255,.2)';
+      else s.style.borderColor = light ? 'rgba(37,74,107,.45)' : 'rgba(255,255,255,.6)';
+      b.appendChild(s);
+      setTimeout(function () { s.remove(); }, 1200);
+    });
+  };
+  document.addEventListener('pointerover', function (e) {
+    var b = e.target.closest && e.target.closest(SEL);
+    if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+    rip(b, e.clientX, e.clientY);
+  });
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest(SEL);
+    if (b) rip(b, e.clientX, e.clientY);
+  });
+
+  // Water ripples where you click (desktop)
+  if (fine && !still) {
+    document.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('#gauge,#marks,input,textarea,select')) return;
+      ['', 'b'].forEach(function (c) {
+        var r = document.createElement('span');
+        r.className = 'rip ' + c;
+        r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+        document.body.appendChild(r);
+        setTimeout(function () { r.remove(); }, 1300);
+      });
+    }, { passive: true });
+  }
+
+  // Back to top
+  document.querySelectorAll('.top-link').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); });
+  });
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

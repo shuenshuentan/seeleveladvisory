@@ -40,19 +40,13 @@ if (window.Weglot) Weglot.initialize({
 <section class="open">
   <h1><span class="nm">See Level Advisory</span> helps insurers and financial services firms across Asia find what is holding them back, then stays to fix it.</h1>
   <figure class="media hero-media">
-    <div class="slot" role="img" aria-label="Placeholder for a slow video of Victoria Harbour">
-      <svg class="drift" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
-        <defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".006 .018" numOctaves="2" seed="4"><animate attributeName="seed" values="4;9;4" dur="24s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="26"/></filter></defs>
-        <g filter="url(#wob)" fill="none" stroke-linecap="round">
-          <path d="M-40 140C160 110 340 170 560 140S960 110 1240 150" stroke="#A7CBD1" stroke-width="3"/>
-          <path d="M-40 210C200 180 380 240 600 205S1000 175 1240 215" stroke="#A7CBD1" stroke-width="2"/>
-          <path d="M-40 290C180 262 420 318 640 286S1020 258 1240 296" stroke="#7FA9B1" stroke-width="2"/>
-          <path d="M-40 370C220 344 420 396 660 366S1040 340 1240 376" stroke="#5E93A6" stroke-width="1.5"/>
-        </g>
-      </svg>
-      <span class="todo">Video to shoot</span>
+    <div class="slot">
+      <video class="hv" autoplay muted loop playsinline preload="metadata" poster="/assets/media/harbour.jpg" aria-label="The Star Ferry crossing Victoria Harbour at golden hour">
+        <source src="/assets/media/harbour.webm" type="video/webm">
+        <source src="/assets/media/harbour.mp4" type="video/mp4">
+      </video>
     </div>
-    <figcaption>Victoria Harbour, early morning. A slow 20-second loop, no music.</figcaption>
+    <figcaption>The Star Ferry crossing Victoria Harbour, late afternoon. Footage by <a href="https://commons.wikimedia.org/wiki/File:%E8%88%AA%E6%8B%8D%E7%B6%AD%E6%B8%AF%E5%A4%A9%E6%98%9F%E5%B0%8F%E8%BC%AA2020.webm">Bert Brothers</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cropped and shortened.</figcaption>
   </figure>
 </section>
 
@@ -134,6 +128,7 @@ if (window.Weglot) Weglot.initialize({
 </footer>
 <script src="/assets/main.js"></script>
 <script>
+(function(){var v=document.querySelector('.hv');if(v&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}})();
 (function(){var t=document.getElementById('hkt');if(!t)return;var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit'});var u=function(){t.textContent=f.format(new Date());};u();setInterval(u,20000);})();
 </script>
 </body>

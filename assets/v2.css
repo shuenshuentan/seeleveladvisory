@@ -169,4 +169,4 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 .v2 .band-media.aside .slot{aspect-ratio:4/3}
 @media (max-width:860px){.v2 .band-media.bleed .slot{aspect-ratio:16/5}}
 /* Waterline: a slow drift at the same calm pace as the contour loop */
-.v2 .ib .wl{animation:wl 40s linear infinite}
+.v2 .ib .wl{animation:wl 16s linear infinite}

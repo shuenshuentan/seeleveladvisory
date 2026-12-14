@@ -149,3 +149,8 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 .v2 .pn{padding-top:clamp(20px,2vw,36px)}
 .v2 .pn .k{font-size:14px}
 .v2 .pn .b .k{font-size:13px}
+
+/* Page contour bands */
+.v2 .band-media{margin-left:var(--col);margin-top:clamp(40px,5vw,80px)}
+.v2 .band-media .slot{aspect-ratio:16/3}
+@media (max-width:860px){.v2 .band-media{margin-left:0}.v2 .band-media .slot{aspect-ratio:16/7}}

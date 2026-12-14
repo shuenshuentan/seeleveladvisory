@@ -160,3 +160,5 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 .v2 .portrait.charted .field{position:absolute;top:12%;left:0;right:16%;bottom:2.2em}
 .v2 .portrait.charted .photo{margin:0 0 16% 16%;box-shadow:0 1px 0 rgba(20,40,59,.08),0 18px 40px -24px rgba(20,40,59,.35)}
 .v2 .portrait.charted figcaption{position:relative;margin-left:0}
+/* Waterline: a slow drift at the same calm pace as the contour loop */
+.v2 .ib .wl{animation:wl 40s linear infinite}

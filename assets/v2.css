@@ -157,8 +157,6 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 
 /* About portrait pinned on a depth chart */
 .v2 .portrait.charted{position:relative;max-width:600px}
-.v2 .portrait.charted .field{position:absolute;top:-10%;left:-20%;right:-7%;bottom:-9%;background:none;overflow:visible;pointer-events:none;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M95.5 52.0C94.6 57.9 92.4 63.4 90.0 68.6C87.6 73.8 84.7 78.3 81.2 83.2C77.7 88.0 74.2 95.1 69.0 97.9C63.8 100.6 57.2 99.2 50.0 99.5C42.8 99.8 32.9 100.3 25.8 99.5C18.7 98.7 11.4 98.8 7.2 94.8C3.0 90.8 1.6 82.4 0.5 75.2C-0.6 68.1 -0.2 59.0 0.5 52.0C1.2 45.0 2.0 38.7 4.8 33.3C7.6 27.9 12.5 22.6 17.4 19.4C22.3 16.2 28.8 16.3 34.3 14.0C39.7 11.8 44.3 7.0 50.0 6.0C55.7 4.9 62.4 6.0 68.4 7.7C74.4 9.4 81.5 11.8 86.0 16.0C90.5 20.3 93.8 27.2 95.4 33.2C97.0 39.2 96.4 46.1 95.5 52.0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M95.5 52.0C94.6 57.9 92.4 63.4 90.0 68.6C87.6 73.8 84.7 78.3 81.2 83.2C77.7 88.0 74.2 95.1 69.0 97.9C63.8 100.6 57.2 99.2 50.0 99.5C42.8 99.8 32.9 100.3 25.8 99.5C18.7 98.7 11.4 98.8 7.2 94.8C3.0 90.8 1.6 82.4 0.5 75.2C-0.6 68.1 -0.2 59.0 0.5 52.0C1.2 45.0 2.0 38.7 4.8 33.3C7.6 27.9 12.5 22.6 17.4 19.4C22.3 16.2 28.8 16.3 34.3 14.0C39.7 11.8 44.3 7.0 50.0 6.0C55.7 4.9 62.4 6.0 68.4 7.7C74.4 9.4 81.5 11.8 86.0 16.0C90.5 20.3 93.8 27.2 95.4 33.2C97.0 39.2 96.4 46.1 95.5 52.0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .v2 .portrait.charted .photo{margin:0;position:relative}
 .v2 .portrait.charted figcaption{position:relative;margin-left:0;margin-top:14px;display:inline-block;background:var(--paper);padding-right:10px}
 /* Varied band placement */
@@ -169,3 +167,12 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 @media (max-width:860px){.v2 .band-media.bleed .slot{aspect-ratio:16/5}}
 /* Waterline: a slow drift at the same calm pace as the contour loop */
 .v2 .ib .wl{animation:wl 16s linear infinite}
+/* About: contour lines run out to the edges of the window, strongest around the portrait */
+body.v2{overflow-x:clip}
+.v2 .sect.lined{position:relative;isolation:isolate}
+.v2 .sect.lined>*:not(.edge-field){position:relative;z-index:1}
+.v2 .edge-field{position:absolute;top:-30px;bottom:-60px;left:calc(50% - 50vw);width:100vw;z-index:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(var(--pr,420px) at var(--px,30%) var(--py,50%),#000 55%,rgba(0,0,0,.22) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q5 2.0 10 5.5 Q15 7.0 20 4.0 Q25 2.0 30 4.0 Q35 7.0 40 5.5 Q45 2.0 50 4.0 Q55 7.0 60 4.0 Q65 2.0 70 5.5 Q75 7.0 80 4.0 Q85 2.0 90 4.0 Q95 7.0 100 5.5 L100 95 Q95 97.0 90 93.5 Q85 92.0 80 95.0 Q75 97.0 70 95.0 Q65 92.0 60 93.5 Q55 97.0 50 95.0 Q45 92.0 40 95.0 Q35 97.0 30 93.5 Q25 92.0 20 95.0 Q15 97.0 10 95.0 Q5 92.0 0 93.5 Z'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:source-in;
+  mask-image:radial-gradient(var(--pr,420px) at var(--px,30%) var(--py,50%),#000 55%,rgba(0,0,0,.22) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q5 2.0 10 5.5 Q15 7.0 20 4.0 Q25 2.0 30 4.0 Q35 7.0 40 5.5 Q45 2.0 50 4.0 Q55 7.0 60 4.0 Q65 2.0 70 5.5 Q75 7.0 80 4.0 Q85 2.0 90 4.0 Q95 7.0 100 5.5 L100 95 Q95 97.0 90 93.5 Q85 92.0 80 95.0 Q75 97.0 70 95.0 Q65 92.0 60 93.5 Q55 97.0 50 95.0 Q45 92.0 40 95.0 Q35 97.0 30 93.5 Q25 92.0 20 95.0 Q15 97.0 10 95.0 Q5 92.0 0 93.5 Z'/%3E%3C/svg%3E");mask-size:100% 100%;mask-repeat:no-repeat;mask-composite:intersect}
+.v2 .edge-field canvas.tide{position:absolute;inset:0;width:100%;height:100%}
+.v2 .sect.lined .facts,.v2 .sect.lined .prose{text-shadow:0 0 6px var(--paper),0 0 2px var(--paper)}

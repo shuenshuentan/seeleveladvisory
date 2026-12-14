@@ -154,3 +154,9 @@ body.v2{--max:1760px;--col:calc((min(100vw,var(--max)) - 2*var(--g)) / 6)}
 .v2 .band-media{margin-left:var(--col);margin-top:clamp(40px,5vw,80px)}
 .v2 .band-media .slot{aspect-ratio:16/3}
 @media (max-width:860px){.v2 .band-media{margin-left:0}.v2 .band-media .slot{aspect-ratio:16/7}}
+
+/* About portrait pinned on a depth chart */
+.v2 .portrait.charted{position:relative;max-width:600px}
+.v2 .portrait.charted .field{position:absolute;top:12%;left:0;right:16%;bottom:2.2em}
+.v2 .portrait.charted .photo{margin:0 0 16% 16%;box-shadow:0 1px 0 rgba(20,40,59,.08),0 18px 40px -24px rgba(20,40,59,.35)}
+.v2 .portrait.charted figcaption{position:relative;margin-left:0}
